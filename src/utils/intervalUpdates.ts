@@ -1,12 +1,12 @@
 import { type EvmOnEventContext, BigDecimal } from "envio";
 import { ZERO_BD, ZERO_BI, ONE_BI } from "./constants";
 import { getChainConfig } from "./chainConfig";
-import type { Entities } from "../../generated/envio.d.ts";
+import type { Entity } from "envio";
 
 export async function updateUniswapDayData(
   event: { block: { timestamp: number }; chainId: number },
   context: EvmOnEventContext
-): Promise<Entities["UniswapDayData"]> {
+): Promise<Entity<"UniswapDayData">> {
   const chainId = event.chainId;
   const config = getChainConfig(chainId);
   const factoryId = `${chainId}-${config.factoryAddress}`;
@@ -51,7 +51,7 @@ export async function updatePoolDayData(
     chainId: number;
   },
   context: EvmOnEventContext
-): Promise<Entities["PoolDayData"]> {
+): Promise<Entity<"PoolDayData">> {
   const chainId = event.chainId;
   const timestamp = event.block.timestamp;
   const dayID = Math.floor(timestamp / 86400);
@@ -92,7 +92,7 @@ export async function updatePoolDayData(
   if (pool.token0Price.isGreaterThan(high)) high = pool.token0Price;
   if (pool.token0Price.isLessThan(low)) low = pool.token0Price;
 
-  const updated: Entities["PoolDayData"] = {
+  const updated: Entity<"PoolDayData"> = {
     ...poolDayData!,
     high,
     low,
@@ -118,7 +118,7 @@ export async function updatePoolHourData(
     chainId: number;
   },
   context: EvmOnEventContext
-): Promise<Entities["PoolHourData"]> {
+): Promise<Entity<"PoolHourData">> {
   const chainId = event.chainId;
   const timestamp = event.block.timestamp;
   const hourIndex = Math.floor(timestamp / 3600);
@@ -159,7 +159,7 @@ export async function updatePoolHourData(
   if (pool.token0Price.isGreaterThan(high)) high = pool.token0Price;
   if (pool.token0Price.isLessThan(low)) low = pool.token0Price;
 
-  const updated: Entities["PoolHourData"] = {
+  const updated: Entity<"PoolHourData"> = {
     ...poolHourData!,
     high,
     low,
@@ -180,10 +180,10 @@ export async function updatePoolHourData(
 }
 
 export async function updateTokenDayData(
-  token: Entities["Token"],
+  token: Entity<"Token">,
   event: { block: { timestamp: number }; chainId: number },
   context: EvmOnEventContext
-): Promise<Entities["TokenDayData"]> {
+): Promise<Entity<"TokenDayData">> {
   const chainId = event.chainId;
   const bundle = await context.Bundle.getOrThrow(`${chainId}-bundle`);
   const timestamp = event.block.timestamp;
@@ -217,7 +217,7 @@ export async function updateTokenDayData(
   if (tokenPrice.isGreaterThan(high)) high = tokenPrice;
   if (tokenPrice.isLessThan(low)) low = tokenPrice;
 
-  const updated: Entities["TokenDayData"] = {
+  const updated: Entity<"TokenDayData"> = {
     ...tokenDayData,
     high,
     low,
@@ -232,10 +232,10 @@ export async function updateTokenDayData(
 }
 
 export async function updateTokenHourData(
-  token: Entities["Token"],
+  token: Entity<"Token">,
   event: { block: { timestamp: number }; chainId: number },
   context: EvmOnEventContext
-): Promise<Entities["TokenHourData"]> {
+): Promise<Entity<"TokenHourData">> {
   const chainId = event.chainId;
   const bundle = await context.Bundle.getOrThrow(`${chainId}-bundle`);
   const timestamp = event.block.timestamp;
@@ -269,7 +269,7 @@ export async function updateTokenHourData(
   if (tokenPrice.isGreaterThan(high)) high = tokenPrice;
   if (tokenPrice.isLessThan(low)) low = tokenPrice;
 
-  const updated: Entities["TokenHourData"] = {
+  const updated: Entity<"TokenHourData"> = {
     ...tokenHourData,
     high,
     low,
@@ -284,17 +284,17 @@ export async function updateTokenHourData(
 }
 
 export function updateTickDayData(
-  tick: Entities["Tick"],
+  tick: Entity<"Tick">,
   event: { block: { timestamp: number }; chainId: number },
   context: EvmOnEventContext
-): Entities["TickDayData"] {
+): Entity<"TickDayData"> {
   const chainId = event.chainId;
   const timestamp = event.block.timestamp;
   const dayID = Math.floor(timestamp / 86400);
   const dayStartTimestamp = dayID * 86400;
   const tickDayDataID = `${tick.id}-${dayID}`;
 
-  const tickDayData: Entities["TickDayData"] = {
+  const tickDayData: Entity<"TickDayData"> = {
     id: tickDayDataID,
     date: dayStartTimestamp,
     pool_id: tick.pool_id,

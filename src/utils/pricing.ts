@@ -2,14 +2,14 @@ import { BigDecimal, type EvmOnEventContext } from "envio";
 import { ZERO_BD, ZERO_BI, ONE_BD } from "./constants";
 import { exponentToBigDecimal, safeDiv } from "./index";
 import { getChainConfig } from "./chainConfig";
-import type { Entities } from "../../generated/envio.d.ts";
+import type { Entity } from "envio";
 
 const Q192 = 2n ** 192n;
 
 export function sqrtPriceX96ToTokenPrices(
   sqrtPriceX96: bigint,
-  token0: Entities["Token"],
-  token1: Entities["Token"]
+  token0: Entity<"Token">,
+  token1: Entity<"Token">
 ): [BigDecimal, BigDecimal] {
   const num = new BigDecimal((sqrtPriceX96 * sqrtPriceX96).toString());
   const denom = new BigDecimal(Q192.toString());
@@ -35,7 +35,7 @@ export async function getEthPriceInUSD(
 }
 
 export async function findEthPerToken(
-  token: Entities["Token"],
+  token: Entity<"Token">,
   context: EvmOnEventContext,
   chainId: number
 ): Promise<BigDecimal> {
@@ -102,9 +102,9 @@ export async function findEthPerToken(
 
 export async function getTrackedAmountUSD(
   tokenAmount0: BigDecimal,
-  token0: Entities["Token"],
+  token0: Entity<"Token">,
   tokenAmount1: BigDecimal,
-  token1: Entities["Token"],
+  token1: Entity<"Token">,
   context: EvmOnEventContext,
   chainId: number
 ): Promise<BigDecimal> {

@@ -58,7 +58,7 @@ indexer.onEvent(
   const token0Id = `${chainId}-${event.params.token0.toLowerCase()}`;
   let token0 = await context.Token.get(token0Id);
   if (!token0) {
-    let metadata = { name: "unknown", symbol: "unknown", decimals: 18 as number | undefined, totalSupply: "0" };
+    let metadata = { name: "unknown", symbol: "unknown", decimals: 18 as number | null, totalSupply: "0" };
     try {
       const result = await context.effect(getTokenMetadata, {
         address: event.params.token0,
@@ -69,7 +69,7 @@ indexer.onEvent(
       // Use defaults if RPC unavailable
     }
 
-    if (metadata.decimals === undefined) {
+    if (metadata.decimals === null) {
       context.log.debug("Decimal on token0 was null, skipping");
       return;
     }
@@ -98,7 +98,7 @@ indexer.onEvent(
   const token1Id = `${chainId}-${event.params.token1.toLowerCase()}`;
   let token1 = await context.Token.get(token1Id);
   if (!token1) {
-    let metadata1 = { name: "unknown", symbol: "unknown", decimals: 18 as number | undefined, totalSupply: "0" };
+    let metadata1 = { name: "unknown", symbol: "unknown", decimals: 18 as number | null, totalSupply: "0" };
     try {
       const result = await context.effect(getTokenMetadata, {
         address: event.params.token1,
@@ -109,7 +109,7 @@ indexer.onEvent(
       // Use defaults if RPC unavailable
     }
 
-    if (metadata1.decimals === undefined) {
+    if (metadata1.decimals === null) {
       context.log.debug("Decimal on token1 was null, skipping");
       return;
     }

@@ -1,7 +1,7 @@
 import { bigDecimalExponated, safeDiv } from "./index";
 import { BigDecimal } from "envio";
 import { ONE_BD, ZERO_BD, ZERO_BI } from "./constants";
-import type { Entities } from "../../generated/envio.d.ts";
+import type { Entity } from "envio";
 
 export function createTick(
   tickId: string,
@@ -9,7 +9,7 @@ export function createTick(
   poolId: string,
   blockTimestamp: bigint,
   blockNumber: bigint
-): Entities["Tick"] {
+): Entity<"Tick"> {
   const price0 = bigDecimalExponated(
     new BigDecimal("1.0001"),
     BigInt(tickIdx)

@@ -6,7 +6,7 @@ import {
   getPositionData,
   getPoolAddress,
 } from "../effects/positionManager";
-import type { Entities } from "envio";
+import type { Entity } from "envio";
 
 async function getPosition(
   event: {
@@ -17,7 +17,7 @@ async function getPosition(
   },
   tokenId: bigint,
   context: EvmOnEventContext
-): Promise<Entity<"Position"] | null> {
+): Promise<Entity<"Position"> | null> {
   const chainId = event.chainId;
   const positionId = `${chainId}-${tokenId.toString()}`;
   let position = await context.Position.get(positionId);
@@ -86,11 +86,11 @@ async function getPosition(
 }
 
 async function updateFeeVars(
-  position: Entity<"Position"],
+  position: Entity<"Position">,
   event: { srcAddress: string; chainId: number },
   tokenId: bigint,
   context: EvmOnEventContext
-): Promise<Entity<"Position"]> {
+): Promise<Entity<"Position">> {
   const positionResultRaw = await context.effect(getPositionData, {
     npmAddress: event.srcAddress,
     tokenId: tokenId.toString(),
@@ -112,7 +112,7 @@ async function updateFeeVars(
 }
 
 function savePositionSnapshot(
-  position: Entity<"Position"],
+  position: Entity<"Position">,
   event: {
     block: { number: number; timestamp: number };
     transaction: { hash: string; gasPrice: bigint | undefined };

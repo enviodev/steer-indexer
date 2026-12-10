@@ -1,6 +1,6 @@
 import { BigDecimal, type EvmOnEventContext } from "envio";
 import { ZERO_BI, ZERO_BD, ONE_BD, ONE_BI } from "./constants";
-import type { Entities } from "../../generated/envio.d.ts";
+import type { Entity } from "envio";
 
 export function exponentToBigDecimal(decimals: bigint): BigDecimal {
   let bd = new BigDecimal(1);
@@ -65,13 +65,13 @@ export async function loadTransaction(
     chainId: number;
   },
   context: EvmOnEventContext
-): Promise<Entities["Transaction"]> {
+): Promise<Entity<"Transaction">> {
   const id = `${event.chainId}-${event.transaction.hash}`;
   const existing = await context.Transaction.get(id);
   if (existing) {
     return existing;
   }
-  const transaction: Entities["Transaction"] = {
+  const transaction: Entity<"Transaction"> = {
     id,
     blockNumber: BigInt(event.block.number),
     timestamp: BigInt(event.block.timestamp),

@@ -31,7 +31,6 @@ function bytes32ToString(bytes: string): string {
 
 export const getTokenMetadata = createEffect(
   {
-    rateLimit: false,
     name: "getTokenMetadata",
     input: { address: S.string, chainId: S.number },
     output: {
@@ -69,7 +68,7 @@ export const getTokenMetadata = createEffect(
       } catch { /* keep "unknown" */ }
     }
 
-    let decimals: number | null = undefined;
+    let decimals: number | null = null;
     try {
       const d = await client.readContract({ address, abi: ERC20_ABI, functionName: "decimals" });
       if (d < 255) decimals = Number(d);
